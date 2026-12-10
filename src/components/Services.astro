@@ -1,0 +1,479 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import { photo } from '../data/media';
+import { services, wa, waMessages } from '../data/content';
+
+const lines = (s: string) => s.split('\n');
+---
+
+<section class="svcs" id="services" data-theme="dark" data-tone-zone="light" aria-labelledby="svcs-title">
+  <div class="wrap">
+    <header class="svcs__head">
+      <p class="label gold" data-reveal="up">{services.label}</p>
+      <h2 class="h2 svcs__title" id="svcs-title" data-split>
+        {lines(services.title).map((l, i) => (i ? [<br />, l] : l))}
+      </h2>
+      <p class="svcs__intro muted" data-reveal="up">{services.intro}</p>
+    </header>
+
+    <ul class="svcs__list" data-svc-list>
+      {
+        services.items.map((s) => (
+          <li class="svc" data-svc={s.id}>
+            <div class="svc__media media" data-svc-media data-reveal="mask">
+              <Photo
+                src={photo(s.image)}
+                alt=""
+                sizes="(min-width: 1100px) 23vw, (min-width: 700px) 45vw, 78vw"
+                widths={[320, 480, 640, 860]}
+                class="svc__pic"
+              />
+              <span class="svc__gloss" aria-hidden="true" />
+            </div>
+            <div class="svc__body">
+              <p class="svc__meta">
+                <span class="latin svc__no">{s.no}</span>
+                <span class="latin svc__latin">{s.latin}</span>
+              </p>
+              <h3 class="svc__title">
+                <button
+                  type="button"
+                  class="svc__hit"
+                  aria-haspopup="dialog"
+                  aria-controls={`sd-${s.id}`}
+                  data-svc-open={s.id}
+                  data-cursor="לפרטים"
+                >
+                  {s.title}
+                </button>
+              </h3>
+              <p class="svc__short">{s.short}</p>
+              <span class="svc__more" aria-hidden="true">
+                <span>לפרטים</span>
+                <span class="svc__plus">
+                  <Icon name="plus" />
+                </span>
+              </span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="svcs__progress" aria-hidden="true"><i data-svc-progress></i></div>
+  </div>
+
+  {
+    services.items.map((s) => (
+      <dialog class="sd" id={`sd-${s.id}`} aria-labelledby={`sd-${s.id}-title`} data-svc-dialog={s.id} data-theme="cocoa">
+        <div class="sd__bg" data-sd-bg />
+        <div class="sd__media" data-sd-media>
+          <Photo src={photo(s.image)} alt={s.alt} sizes="(min-width: 981px) 50vw, 100vw" widths={[480, 720, 960, 1088]} class="sd__pic" />
+        </div>
+        <div class="sd__content" data-lenis-prevent data-sd-content>
+          <p class="sd__meta" data-sd-item>
+            <span class="latin">{s.no}</span>
+            <span class="sd__sep" aria-hidden="true" />
+            <span class="latin">{s.latin}</span>
+          </p>
+          <h2 class="sd__title" id={`sd-${s.id}-title`} data-sd-item>
+            {s.title}
+          </h2>
+          <div class="sd__body" data-sd-item>
+            {s.body.map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+          <div class="sd__ctas" data-sd-item>
+            {s.anchor ? (
+              <a class="btn btn--gold" href={s.anchor} data-sd-anchor>
+                <span>{s.cta}</span>
+                <Icon name="arrow" class="ico btn-arrow" />
+              </a>
+            ) : (
+              <a class="btn btn--gold" href={wa(waMessages.service(s.message))} target="_blank" rel="noopener">
+                <Icon name="whatsapp" />
+                <span>{s.cta}</span>
+              </a>
+            )}
+            {s.anchor ? (
+              <a class="btn btn--line" href={wa(waMessages.course(s.message))} target="_blank" rel="noopener">
+                <Icon name="whatsapp" />
+                <span>שאלה בוואטסאפ</span>
+              </a>
+            ) : null}
+          </div>
+        </div>
+        <button type="button" class="sd__close" data-sd-close>
+          <Icon name="close" />
+          <span class="sr-only">סגירה</span>
+        </button>
+      </dialog>
+    ))
+  }
+</section>
+
+<style>
+  .svcs {
+    position: relative;
+    z-index: 1;
+    padding-block: var(--section-y);
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+  .svcs__head {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 26rem);
+    grid-template-areas:
+      'label label'
+      'title intro';
+    align-items: end;
+    gap: 1.6rem clamp(2rem, 6vw, 6rem);
+    margin-bottom: clamp(3.5rem, 7vw, 7rem);
+  }
+  .svcs__head .label {
+    grid-area: label;
+  }
+  .svcs__title {
+    grid-area: title;
+  }
+  .svcs__intro {
+    grid-area: intro;
+    font-size: 1.08rem;
+  }
+
+  .svcs__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2vw, 2.25rem);
+    align-items: start;
+  }
+  .svc {
+    position: relative;
+    display: grid;
+    gap: 1.4rem;
+  }
+  .svc:nth-child(even) {
+    margin-top: clamp(3rem, 7vw, 7.5rem);
+  }
+  .svc__media {
+    aspect-ratio: 3 / 4;
+    border-radius: clamp(1rem, 1.6vw, 1.6rem);
+    transform: translateZ(0);
+  }
+  .svc__media :global(.svc__pic img) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    transform: scale(1.04);
+    transition:
+      transform 1.6s var(--ease-out),
+      filter 1.2s var(--ease-out);
+    filter: saturate(0.92) brightness(0.92);
+  }
+  .svc__gloss {
+    position: absolute;
+    inset: -20% auto -20% -70%;
+    inline-size: 55%;
+    background: linear-gradient(100deg, transparent, rgba(255, 244, 224, 0.28), transparent);
+    transform: skewX(-16deg) translateX(-60%);
+    pointer-events: none;
+  }
+  .svc__body {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .svc__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--line-cream);
+    color: var(--gold-2);
+    font-size: 0.78rem;
+  }
+  .svc__meta .latin {
+    font-family: var(--f-body);
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .svc__title {
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-size: clamp(1.9rem, 2.5vw, 2.7rem);
+    line-height: 1.05;
+  }
+  .svc__hit {
+    text-align: start;
+    font: inherit;
+  }
+  .svc__hit::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+  .svc__hit:focus-visible {
+    outline: none;
+  }
+  .svc:has(.svc__hit:focus-visible) {
+    outline: 2px solid var(--gold-2);
+    outline-offset: 8px;
+    border-radius: 1.4rem;
+  }
+  .svc__short {
+    color: var(--cream-2);
+    font-size: 0.98rem;
+    line-height: 1.6;
+    max-inline-size: 30ch;
+  }
+  .svc__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--cream);
+  }
+  .svc__plus {
+    display: grid;
+    place-items: center;
+    inline-size: 2.3rem;
+    block-size: 2.3rem;
+    border-radius: 50%;
+    border: 1px solid var(--line-cream);
+    transition:
+      transform 0.8s var(--ease-out),
+      background-color 0.6s var(--ease-out),
+      color 0.6s var(--ease-out),
+      border-color 0.6s var(--ease-out);
+  }
+  .svc__plus :global(.ico) {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+  @media (hover: hover) {
+    .svc:hover .svc__media :global(.svc__pic img) {
+      transform: scale(1.12);
+      filter: saturate(1) brightness(1);
+    }
+    .svc:hover .svc__gloss {
+      transition: transform 1.5s var(--ease-out);
+      transform: skewX(-16deg) translateX(420%);
+    }
+    .svc:hover .svc__plus {
+      transform: rotate(90deg);
+      background: var(--gold-2);
+      border-color: var(--gold-2);
+      color: var(--espresso);
+    }
+  }
+
+  .svcs__progress {
+    display: none;
+  }
+
+  @media (max-width: 1099px) {
+    .svcs__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 3rem;
+    }
+    .svc:nth-child(even) {
+      margin-top: 4rem;
+    }
+  }
+  @media (max-width: 980px) {
+    .svcs__head {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'label' 'title' 'intro';
+      gap: 1.25rem;
+    }
+  }
+  @media (max-width: 699px) {
+    .svcs__list {
+      display: flex;
+      gap: 0.9rem;
+      margin-inline: calc(var(--pad) * -1);
+      padding-inline: var(--pad);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--pad);
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+    }
+    .svcs__list::-webkit-scrollbar {
+      display: none;
+    }
+    .svc {
+      flex: 0 0 78%;
+      scroll-snap-align: start;
+    }
+    .svc:nth-child(even) {
+      margin-top: 0;
+    }
+    .svcs__progress {
+      display: block;
+      position: relative;
+      margin-top: 2rem;
+      block-size: 1px;
+      background: var(--line-cream);
+      overflow: hidden;
+    }
+    .svcs__progress i {
+      position: absolute;
+      inset-block: 0;
+      right: 0;
+      inline-size: 25%;
+      background: var(--gold-2);
+      transform-origin: right;
+    }
+  }
+
+  /* ---------- details dialog ---------- */
+  .sd {
+    position: fixed;
+    inset: 0;
+    inline-size: 100vw;
+    block-size: 100dvh;
+    max-inline-size: none;
+    max-block-size: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
+    color: var(--cream);
+  }
+  .sd::backdrop {
+    background: rgba(18, 12, 9, 0.3);
+  }
+  .sd[open] {
+    display: block;
+  }
+  .sd__bg {
+    position: absolute;
+    inset: 0;
+    background: var(--cocoa);
+  }
+  .sd__media {
+    position: absolute;
+    top: 0;
+    left: 0;
+    inline-size: 50%;
+    block-size: 100%;
+    overflow: hidden;
+    background: var(--cocoa-2);
+  }
+  .sd__media :global(img) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .sd__media :global(.sd__pic) {
+    position: absolute;
+    inset: 0;
+  }
+  .sd__content {
+    position: absolute;
+    top: 0;
+    right: 0;
+    inline-size: 50%;
+    block-size: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: grid;
+    align-content: center;
+    gap: 1.6rem;
+    padding: calc(var(--header-h) + 1rem) clamp(1.5rem, 5vw, 6rem) 3rem;
+  }
+  .sd__meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--gold-2);
+    font-size: 0.8rem;
+  }
+  .sd__meta .latin {
+    font-family: var(--f-body);
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+  .sd__sep {
+    inline-size: 2.5rem;
+    block-size: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+  .sd__title {
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-size: clamp(3rem, 6.4vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+  .sd__body {
+    display: grid;
+    gap: 1rem;
+    max-inline-size: 34rem;
+    color: var(--cream-2);
+    font-size: 1.08rem;
+  }
+  .sd__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+  .sd__close {
+    position: absolute;
+    top: 1.25rem;
+    left: 1.25rem;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    inline-size: 3.25rem;
+    block-size: 3.25rem;
+    border-radius: 50%;
+    color: var(--ivory);
+    background: rgba(18, 12, 9, 0.35);
+    border: 1px solid rgba(250, 246, 240, 0.5);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.6s var(--ease-out);
+  }
+  .sd__close :global(.ico) {
+    inline-size: 1.15rem;
+    block-size: 1.15rem;
+  }
+  @media (hover: hover) {
+    .sd__close:hover {
+      transform: rotate(90deg);
+    }
+  }
+  @media (max-width: 980px) {
+    .sd__media {
+      inline-size: 100%;
+      block-size: 44svh;
+    }
+    .sd__content {
+      top: 44svh;
+      inline-size: 100%;
+      block-size: calc(100% - 44svh);
+      align-content: start;
+      padding: 2rem var(--pad) calc(2.5rem + env(safe-area-inset-bottom));
+      gap: 1.2rem;
+    }
+    .sd__title {
+      font-size: clamp(2.6rem, 12vw, 4rem);
+    }
+    .sd__ctas .btn {
+      flex: 1 1 100%;
+    }
+  }
+</style>

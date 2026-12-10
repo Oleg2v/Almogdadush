@@ -1,0 +1,257 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import { photo } from '../data/media';
+import { lookbook } from '../data/content';
+
+const lines = (s: string) => s.split('\n');
+const total = String(lookbook.items.length).padStart(2, '0');
+---
+
+<section class="look" id="lookbook" data-theme="light" data-tone-zone="dark" aria-labelledby="look-title" data-look>
+  <div class="look__pin" data-look-pin>
+    <div class="look__track" data-look-track>
+      <div class="look__intro">
+        <p class="label gold" data-reveal="up">{lookbook.label}</p>
+        <h2 class="h2 look__title" id="look-title" data-split>
+          {lines(lookbook.title).map((l, i) => (i ? [<br />, l] : l))}
+        </h2>
+        <p class="look__hint muted" aria-hidden="true">
+          <span>גללי לגלריה</span>
+          <Icon name="arrow" />
+        </p>
+      </div>
+
+      {
+        lookbook.items.map((it, i) => (
+          <figure class:list={['look__item', `look__item--${i + 1}`]} data-look-item>
+            <div class="look__media media" data-look-media data-reveal="mask">
+              <Photo
+                src={photo(it.image)}
+                alt={it.alt}
+                sizes="(min-width: 981px) 40vw, 46vw"
+                widths={[360, 540, 720, 960, 1280]}
+                class="look__pic"
+              />
+            </div>
+            <figcaption class="look__cap">
+              <span class="latin look__no">
+                {String(i + 1).padStart(2, '0')} / {total}
+              </span>
+              <span class="look__name">{it.caption}</span>
+            </figcaption>
+          </figure>
+        ))
+      }
+      <div class="look__end" aria-hidden="true"></div>
+    </div>
+    <div class="look__bar" aria-hidden="true"><i data-look-bar></i></div>
+  </div>
+</section>
+
+<style>
+  .look {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .look__pin {
+    position: relative;
+    padding-block: var(--section-y);
+  }
+  .look__track {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.75rem 1rem;
+    padding-inline: var(--pad);
+  }
+  .look__intro {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 1.4rem;
+    margin-bottom: 1rem;
+  }
+  .look__title {
+    font-size: clamp(3rem, 13vw, 6rem);
+  }
+  .look__hint {
+    display: none;
+  }
+  .look__item {
+    display: grid;
+    gap: 0.85rem;
+    margin: 0;
+  }
+  .look__item:nth-of-type(even) {
+    margin-top: 3.5rem;
+  }
+  .look__media {
+    border-radius: clamp(0.9rem, 1.4vw, 1.4rem);
+    aspect-ratio: 3 / 4;
+  }
+  .look__media :global(img) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .look__cap {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.95rem;
+  }
+  .look__no {
+    font-family: var(--f-body);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    color: var(--gold-ink);
+  }
+  .look__name {
+    font-family: var(--f-display);
+    font-size: 1.35rem;
+    font-weight: 300;
+  }
+  .look__end,
+  .look__bar {
+    display: none;
+  }
+
+  /* desktop: pinned horizontal gallery */
+  @media (min-width: 981px) {
+    .look__pin {
+      height: 100svh;
+      min-height: 640px;
+      display: flex;
+      align-items: center;
+      padding-block: 0;
+    }
+    .look__track {
+      display: flex;
+      align-items: center;
+      gap: clamp(2.5rem, 4.5vw, 6rem);
+      inline-size: max-content;
+      block-size: 100%;
+      padding-inline: var(--pad);
+      padding-block: calc(var(--header-h) + 1rem) 3.5rem;
+      will-change: transform;
+    }
+    .look__intro {
+      flex: none;
+      inline-size: clamp(24rem, 34vw, 40rem);
+      align-self: center;
+      margin: 0;
+    }
+    .look__title {
+      font-size: clamp(4rem, 7vw, 8.5rem);
+    }
+    .look__hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+    }
+    .look__hint :global(.ico) {
+      inline-size: 1.4rem;
+      block-size: 1.4rem;
+      animation: nudge 2.4s var(--ease-in-out) infinite;
+    }
+    .look__item {
+      flex: none;
+      block-size: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .look__item:nth-of-type(even) {
+      margin-top: 0;
+    }
+    .look__media {
+      aspect-ratio: auto;
+      block-size: var(--h, 56svh);
+      inline-size: auto;
+    }
+    .look__item--1 .look__media {
+      --h: 64svh;
+      aspect-ratio: 3 / 4;
+    }
+    .look__item--2 {
+      justify-content: flex-start;
+    }
+    .look__item--2 .look__media {
+      --h: 44svh;
+      aspect-ratio: 4 / 3;
+    }
+    .look__item--3 {
+      justify-content: flex-end;
+    }
+    .look__item--3 .look__media {
+      --h: 36svh;
+      aspect-ratio: 1;
+    }
+    .look__item--4 .look__media {
+      --h: 56svh;
+      aspect-ratio: 3 / 4;
+    }
+    .look__item--5 {
+      justify-content: flex-end;
+    }
+    .look__item--5 .look__media {
+      --h: 68svh;
+      aspect-ratio: 3 / 4;
+    }
+    .look__item--6 .look__media {
+      --h: 42svh;
+      aspect-ratio: 4 / 3;
+    }
+    .look__media :global(img) {
+      inset: 0 -9%;
+      inline-size: 118%;
+      max-inline-size: none;
+    }
+    .look__end {
+      display: block;
+      flex: none;
+      inline-size: 4vw;
+    }
+    .look__bar {
+      display: block;
+      position: absolute;
+      inset-inline: var(--pad);
+      bottom: 2rem;
+      block-size: 1px;
+      background: var(--line-ink);
+      overflow: hidden;
+    }
+    .look__bar i {
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform-origin: right;
+      transform: scaleX(0);
+    }
+  }
+  @keyframes nudge {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(-0.5rem);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) and (min-width: 981px) {
+    .look__pin {
+      height: auto;
+      padding-block: var(--section-y);
+    }
+    .look__track {
+      overflow-x: auto;
+      inline-size: auto;
+      block-size: 80svh;
+    }
+  }
+</style>

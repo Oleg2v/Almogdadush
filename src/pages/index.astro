@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Manifesto from '../components/Manifesto.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import Services from '../components/Services.astro';
+import Academy from '../components/Academy.astro';
+import Lookbook from '../components/Lookbook.astro';
+import InstagramRibbon from '../components/InstagramRibbon.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Footer from '../components/Footer.astro';
+import StickyCta from '../components/StickyCta.astro';
+import { site } from '../data/content';
+---
+
+<Base title={site.title} description={site.description}>
+  <Header />
+  <main id="main" tabindex="-1">
+    <div class="intro" data-intro data-tone-zone="light">
+      <Hero />
+      <div class="intro__cover" data-theme="light">
+        <Manifesto />
+        <BeforeAfter />
+      </div>
+    </div>
+    <Services />
+    <Academy />
+    <Lookbook />
+    <InstagramRibbon />
+    <Testimonials />
+    <Faq />
+    <FinalCta />
+  </main>
+  <Footer />
+  <StickyCta />
+</Base>
+
+<script>
+  import '../scripts/app';
+</script>
+
+<style>
+  main:focus {
+    outline: none;
+  }
+  .intro {
+    position: relative;
+  }
+  .intro__cover {
+    position: relative;
+    z-index: 1;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+</style>

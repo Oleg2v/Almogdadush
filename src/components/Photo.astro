@@ -1,0 +1,44 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  sizes: string;
+  widths?: number[];
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  class?: string;
+  imgClass?: string;
+  quality?: number;
+}
+
+const {
+  src,
+  alt,
+  sizes,
+  widths = [360, 540, 720, 960, 1280],
+  loading = 'lazy',
+  fetchpriority,
+  class: className,
+  imgClass,
+  quality = 68,
+} = Astro.props;
+const usable = widths.filter((w) => w <= src.width);
+if (!usable.includes(Math.min(src.width, Math.max(...widths)))) usable.push(Math.min(src.width, Math.max(...widths)));
+---
+
+<Picture
+  src={src}
+  alt={alt}
+  widths={[...new Set(usable)].sort((a, b) => a - b)}
+  sizes={sizes}
+  formats={['avif', 'webp']}
+  quality={quality}
+  loading={loading}
+  decoding={loading === 'eager' ? 'sync' : 'async'}
+  fetchpriority={fetchpriority}
+  class={imgClass}
+  pictureAttributes={{ class: className }}
+/>

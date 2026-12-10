@@ -1,0 +1,148 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import { photo } from '../data/media';
+import { instagram, site } from '../data/content';
+---
+
+<section class="ig" id="instagram" data-theme="champagne" data-tone-zone="dark" aria-labelledby="ig-title">
+  <div class="wrap ig__head">
+    <p class="label gold" data-reveal="up"><span class="latin">{instagram.label}</span></p>
+    <h2 class="ig__handle latin" id="ig-title" data-split>{site.instagramHandle}</h2>
+    <div class="ig__side" data-reveal="up">
+      <p class="ig__text">{instagram.text}</p>
+      <a class="btn ig__btn" href={site.instagramUrl} target="_blank" rel="noopener">
+        <Icon name="instagram" />
+        <span>{instagram.cta}</span>
+      </a>
+    </div>
+  </div>
+
+  <a
+    class="ig__ribbon"
+    href={site.instagramUrl}
+    target="_blank"
+    rel="noopener"
+    aria-label={`${instagram.cta} ${site.instagramHandle} (נפתח בחלון חדש)`}
+    data-cursor="Instagram"
+  >
+    <div class="ig__track" data-marquee>
+      {
+        [0, 1].map((copy) => (
+          <ul class="ig__set" aria-hidden={copy ? 'true' : undefined}>
+            {instagram.images.map((name) => (
+              <li class="ig__tile">
+                <Photo src={photo(name)} alt="" sizes="(min-width: 981px) 19vw, 44vw" widths={[280, 420, 560]} class="ig__pic" quality={62} />
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </a>
+</section>
+
+<style>
+  .ig {
+    position: relative;
+    z-index: 1;
+    padding-block: var(--section-y) clamp(5rem, 9vw, 9rem);
+    overflow: hidden;
+  }
+  .ig__head {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 24rem);
+    grid-template-areas:
+      'label label'
+      'handle side';
+    align-items: end;
+    gap: 1.2rem clamp(2rem, 5vw, 5rem);
+    margin-bottom: clamp(3.5rem, 7vw, 6.5rem);
+  }
+  .ig__head .label {
+    grid-area: label;
+  }
+  .ig__handle {
+    grid-area: handle;
+    font-size: clamp(3.2rem, 10.5vw, 12.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .ig__side {
+    grid-area: side;
+    display: grid;
+    gap: 1.4rem;
+    justify-items: start;
+  }
+  .ig__text {
+    color: var(--ink-2);
+    font-size: 1.08rem;
+  }
+
+  .ig__ribbon {
+    display: block;
+    transform: rotate(-2.4deg) scale(1.06);
+    padding-block: 1rem;
+  }
+  .ig__ribbon:focus-visible {
+    outline-offset: -6px;
+  }
+  .ig__track {
+    display: flex;
+    inline-size: max-content;
+    will-change: transform;
+  }
+  .ig__set {
+    display: flex;
+    gap: clamp(0.75rem, 1.2vw, 1.25rem);
+    padding-inline-end: clamp(0.75rem, 1.2vw, 1.25rem);
+  }
+  .ig__tile {
+    position: relative;
+    flex: none;
+    inline-size: clamp(11rem, 19vw, 21rem);
+    aspect-ratio: 4 / 5;
+    border-radius: clamp(0.8rem, 1.2vw, 1.2rem);
+    overflow: hidden;
+    background: var(--sand);
+  }
+  .ig__tile :global(picture) {
+    position: absolute;
+    inset: 0;
+  }
+  .ig__tile :global(img) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    transition: transform 1.4s var(--ease-out);
+  }
+  @media (hover: hover) {
+    .ig__tile:hover :global(img) {
+      transform: scale(1.08);
+    }
+  }
+
+  @media (max-width: 980px) {
+    .ig__head {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'label' 'handle' 'side';
+      gap: 1.4rem;
+    }
+    .ig__handle {
+      font-size: clamp(2.4rem, 13.2vw, 6.5rem);
+    }
+    .ig__tile {
+      inline-size: 44vw;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ig__ribbon {
+      transform: none;
+      overflow-x: auto;
+    }
+  }
+</style>

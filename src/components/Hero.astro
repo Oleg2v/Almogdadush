@@ -1,0 +1,455 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import { photo } from '../data/media';
+import { hero, site, wa, waMessages } from '../data/content';
+---
+
+<section class="hero" id="top" data-theme="dark" data-hero aria-labelledby="hero-title">
+  <div class="hero__gl" data-silk-host="hero" aria-hidden="true"></div>
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="hero__frame" data-hero-frame>
+    <p class="hero__eyebrow hero__fade" style="--d: 0.9s">
+      <span class="latin">{site.atelier}</span>
+      <span class="hero__dot" aria-hidden="true"></span>
+      <span>{hero.eyebrow}</span>
+    </p>
+
+    <div class="hero__start hero__fade" style="--d: 1.15s">
+      <p class="label"><span class="latin">Almog Dadush</span></p>
+      <ul class="hero__spec" aria-label="תחומי התמחות">
+        {
+          hero.specialties.map((s, i) => (
+            <li>
+              <span class="hero__spec-no latin">{String(i + 1).padStart(2, '0')}</span>
+              <span>{s}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <figure class="hero__archwrap" data-hero-arch>
+      <span class="hero__archline" aria-hidden="true"></span>
+      <div class="hero__arch">
+        <Photo
+          src={photo('hero')}
+          alt="שיער ארוך, חלק ומבריק בגוון שוקולד — מבט מאחור"
+          sizes="(min-width: 981px) 24vw, 64vw"
+          widths={[320, 480, 640, 800, 1088]}
+          loading="eager"
+          fetchpriority="high"
+          class="hero__pic"
+          quality={66}
+        />
+      </div>
+    </figure>
+
+    <div class="hero__end hero__fade" style="--d: 1.25s">
+      <p class="hero__lead">{hero.lead}</p>
+      <div class="hero__ctas">
+        <a class="btn btn--gold" href={wa(waMessages.general)} target="_blank" rel="noopener" data-magnetic>
+          <Icon name="whatsapp" />
+          <span>{hero.cta}</span>
+        </a>
+        <a class="btn btn--line hero__ghost" href="#services">
+          <span>{hero.ctaSecondary}</span>
+        </a>
+      </div>
+      <a class="hero__scroll" href="#manifesto">
+        <span class="hero__scroll-line" aria-hidden="true"><i></i></span>
+        <span>{hero.scroll}</span>
+      </a>
+    </div>
+
+    <h1 class="hero__title" id="hero-title" data-hero-title>
+      <span class="sr-only">{hero.srTitle}</span>
+      {
+        hero.words.map((w, i) => (
+          <span class="hero__line" aria-hidden="true">
+            <span class="hero__word" style={`--i:${i}`}>
+              {w}
+            </span>
+          </span>
+        ))
+      }
+    </h1>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: sticky;
+    top: 0;
+    z-index: 0;
+    height: 100svh;
+    min-height: 620px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero__gl {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+      repeating-linear-gradient(92deg, rgba(214, 185, 139, 0.025) 0 1px, transparent 1px 4px),
+      linear-gradient(172deg, #0b0705 0%, #1b120d 34%, #3b2819 44%, #20160f 52%, #0d0806 100%);
+  }
+  .hero__gl :global(canvas) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100% !important;
+    block-size: 100% !important;
+    opacity: 0;
+    transition: opacity 1.6s var(--ease-out);
+  }
+  .hero__gl :global(canvas.is-live) {
+    opacity: 1;
+  }
+  .hero__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(90% 60% at 50% 105%, rgba(18, 12, 9, 0.92) 18%, rgba(18, 12, 9, 0) 70%),
+      linear-gradient(to bottom, rgba(18, 12, 9, 0.6), rgba(18, 12, 9, 0) 22%, rgba(18, 12, 9, 0) 62%, rgba(18, 12, 9, 0.55));
+  }
+
+  .hero__frame {
+    position: relative;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr clamp(250px, 24vw, 460px) 1fr;
+    grid-template-rows: var(--header-h) minmax(0, 1fr) auto;
+    column-gap: clamp(1.5rem, 4vw, 5rem);
+    padding-inline: var(--pad);
+    padding-bottom: clamp(0.75rem, 2.4vh, 2rem);
+  }
+
+  .hero__eyebrow {
+    display: none;
+  }
+
+  /* arch portrait */
+  .hero__archwrap {
+    grid-column: 2;
+    grid-row: 2;
+    position: relative;
+    margin: 0;
+    margin-top: clamp(0.5rem, 2vh, 1.5rem);
+    min-height: 0;
+    animation: archIn 1.8s var(--ease-out) 0.1s both;
+  }
+  .hero__archline {
+    position: absolute;
+    inset: -11px -11px 0;
+    border: 1px solid rgba(214, 185, 139, 0.42);
+    border-bottom: 0;
+    border-radius: 999px 999px 0 0;
+    pointer-events: none;
+    animation: fadeIn 2s var(--ease-out) 0.9s both;
+  }
+  .hero__arch {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 999px 999px 0 0;
+    background: var(--cocoa-2);
+    transform: translateZ(0);
+  }
+  .hero__arch::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    block-size: 46%;
+    background: linear-gradient(to top, rgba(14, 9, 7, 0.96) 6%, rgba(14, 9, 7, 0.5) 45%, rgba(14, 9, 7, 0));
+    pointer-events: none;
+  }
+  .hero__arch :global(.hero__pic) {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+  .hero__arch :global(.hero__pic img) {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: 50% 28%;
+    transform-origin: 50% 40%;
+    animation: imgIn 2.4s var(--ease-out) 0.1s both;
+  }
+
+  /* side columns */
+  .hero__start,
+  .hero__end {
+    grid-row: 2;
+    align-self: center;
+    display: grid;
+    gap: 1.6rem;
+  }
+  .hero__start {
+    grid-column: 1;
+    justify-self: start;
+  }
+  .hero__end {
+    grid-column: 3;
+    justify-self: end;
+    max-inline-size: 22rem;
+  }
+  .hero__spec {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .hero__spec li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    padding-block: 0.6rem;
+    border-bottom: 1px solid var(--line-cream);
+    font-size: 1.02rem;
+    min-inline-size: 15rem;
+  }
+  .hero__spec-no {
+    font-family: var(--f-body);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    color: var(--gold-2);
+  }
+  .hero__lead {
+    font-size: 1.06rem;
+    line-height: 1.65;
+    color: var(--cream-2);
+  }
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .hero__ghost {
+    --btn-fg: var(--cream);
+  }
+  .hero__scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 0.75rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    color: var(--cream-2);
+    justify-self: start;
+  }
+  .hero__scroll-line {
+    position: relative;
+    inline-size: 1px;
+    block-size: 2.6rem;
+    background: var(--line-cream);
+    overflow: hidden;
+  }
+  .hero__scroll-line i {
+    position: absolute;
+    inset-inline: 0;
+    top: -40%;
+    block-size: 40%;
+    background: var(--gold-2);
+    animation: drip 2.2s var(--ease-in-out) infinite;
+  }
+
+  /* the name */
+  .hero__title {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    position: relative;
+    z-index: 2;
+    margin-top: -0.5em;
+    display: flex;
+    justify-content: center;
+    gap: 0.22em;
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-size: var(--fs-mega);
+    line-height: 0.86;
+    letter-spacing: -0.02em;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .hero__line {
+    display: inline-block;
+    overflow: hidden;
+    padding: 0.04em 0.02em 0.1em;
+  }
+  .hero__word {
+    display: inline-block;
+    background: linear-gradient(100deg, #dcc8a8 0%, #f4ede3 32%, #fffaf0 46%, #f4ede3 58%, #cdb28a 100%);
+    background-size: 260% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation:
+      rise 1.5s var(--ease-out) both,
+      sheen 9s ease-in-out 2.4s infinite;
+    animation-delay: calc(0.35s + var(--i) * 0.12s), 2.4s;
+  }
+
+  .hero__fade {
+    animation: fadeUp 1.2s var(--ease-out) both;
+    animation-delay: var(--d, 1s);
+  }
+
+  @keyframes rise {
+    from {
+      transform: translate3d(0, 108%, 0);
+    }
+    to {
+      transform: translate3d(0, 0, 0);
+    }
+  }
+  @keyframes sheen {
+    0%,
+    55% {
+      background-position: 100% 0;
+    }
+    100% {
+      background-position: -60% 0;
+    }
+  }
+  @keyframes archIn {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(-20px -20px 0 -20px);
+    }
+  }
+  @keyframes imgIn {
+    from {
+      transform: scale(1.32);
+    }
+    to {
+      transform: scale(1.02);
+    }
+  }
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 1.2rem, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes drip {
+    0% {
+      top: -40%;
+    }
+    100% {
+      top: 110%;
+    }
+  }
+
+  @media (max-width: 980px) {
+    .hero {
+      min-height: 560px;
+    }
+    .hero__frame {
+      grid-template-columns: 1fr;
+      grid-template-rows: var(--header-h) auto minmax(0, 1fr) auto auto;
+      padding-bottom: calc(1.1rem + env(safe-area-inset-bottom));
+    }
+    .hero__eyebrow {
+      display: flex;
+      grid-row: 2;
+      justify-content: center;
+      align-items: center;
+      gap: 0.7rem;
+      padding-top: 0.35rem;
+      font-size: 0.74rem;
+      letter-spacing: 0.14em;
+      color: var(--cream-2);
+    }
+    .hero__eyebrow .latin {
+      font-family: var(--f-body);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.28em;
+    }
+    .hero__dot {
+      inline-size: 4px;
+      block-size: 4px;
+      border-radius: 50%;
+      background: var(--gold-2);
+    }
+    .hero__start {
+      display: none;
+    }
+    .hero__archwrap {
+      grid-column: 1;
+      grid-row: 3;
+      justify-self: center;
+      inline-size: min(64vw, 340px);
+      margin-top: 1.1rem;
+    }
+    .hero__title {
+      grid-row: 4;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      margin-top: -0.95em;
+      font-size: clamp(4.6rem, 25.5vw, 9rem);
+      line-height: 0.84;
+    }
+    .hero__end {
+      grid-column: 1;
+      grid-row: 5;
+      justify-self: stretch;
+      max-inline-size: none;
+      gap: 1rem;
+      margin-top: 0.9rem;
+      text-align: center;
+    }
+    .hero__lead {
+      font-size: 0.98rem;
+      max-inline-size: 30ch;
+      margin-inline: auto;
+    }
+    .hero__ctas {
+      justify-content: center;
+    }
+    .hero__ctas .btn {
+      flex: 1 1 0;
+      min-height: 3.2rem;
+      padding-inline: 1rem;
+    }
+    .hero__scroll {
+      display: none;
+    }
+  }
+
+  @media (max-width: 980px) and (max-height: 700px) {
+    .hero__lead {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__word,
+    .hero__fade,
+    .hero__archwrap,
+    .hero__archline,
+    .hero__arch :global(.hero__pic img),
+    .hero__scroll-line i {
+      animation: none !important;
+    }
+  }
+</style>

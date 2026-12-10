@@ -1,0 +1,200 @@
+---
+import Icon from './Icon.astro';
+import { testimonials as t } from '../data/content';
+
+const total = String(t.items.length).padStart(2, '0');
+---
+
+<section class="tst" id="testimonials" data-theme="light" data-tone-zone="dark" aria-labelledby="tst-title">
+  <div class="wrap tst__grid">
+    <div class="tst__head">
+      <p class="label gold" data-reveal="up">{t.label}</p>
+      <h2 class="h3 tst__title" id="tst-title" data-split>{t.title}</h2>
+      <p class="tst__note" data-reveal="up">כאן ייכנסו ציטוטים אמיתיים של לקוחות.</p>
+    </div>
+
+    <div class="tst__stage" role="region" aria-roledescription="קרוסלה" aria-label="ציטוטים של לקוחות" data-tst>
+      <span class="tst__mark" aria-hidden="true">”</span>
+      <div class="tst__list">
+        {
+          t.items.map((item, i) => (
+            <div
+              class:list={['tst__item', { 'is-active': i === 0 }]}
+              role="group"
+              aria-roledescription="שקופית"
+              aria-label={`${i + 1} מתוך ${t.items.length}`}
+              aria-hidden={i === 0 ? undefined : 'true'}
+              data-tst-item
+            >
+              <blockquote class="tst__quote">
+                <p>{item.quote}</p>
+              </blockquote>
+              <p class="tst__who">
+                <span class="tst__name">{item.name}</span>
+                <span class="tst__meta">{item.meta}</span>
+              </p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="tst__ctrl">
+        <button type="button" class="tst__btn" data-tst-prev>
+          <Icon name="chev-r" />
+          <span class="sr-only">הציטוט הקודם</span>
+        </button>
+        <p class="tst__count latin" aria-live="polite">
+          <span data-tst-cur>01</span>
+          <span class="tst__slash" aria-hidden="true">/</span>
+          <span>{total}</span>
+        </p>
+        <button type="button" class="tst__btn" data-tst-next>
+          <Icon name="chev-l" />
+          <span class="sr-only">הציטוט הבא</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tst {
+    position: relative;
+    z-index: 1;
+    padding-block: var(--section-y) calc(var(--section-y) * 0.6);
+    background: var(--ivory);
+  }
+  .tst__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(2.5rem, 6vw, 7rem);
+    align-items: start;
+  }
+  .tst__head {
+    display: grid;
+    gap: 1.3rem;
+    position: sticky;
+    top: calc(var(--header-h) + 2rem);
+  }
+  .tst__title {
+    font-size: clamp(2.2rem, 3.6vw, 3.8rem);
+    font-weight: 300;
+  }
+  .tst__note {
+    font-size: 0.85rem;
+    color: var(--ink-2);
+  }
+  .tst__stage {
+    position: relative;
+    display: grid;
+    gap: 2.5rem;
+    padding-top: clamp(3rem, 6vw, 5.5rem);
+  }
+  .tst__mark {
+    position: absolute;
+    top: -0.12em;
+    right: -0.04em;
+    font-family: var(--f-display);
+    font-size: clamp(9rem, 16vw, 17rem);
+    line-height: 1;
+    color: var(--gold-2);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .tst__list {
+    display: grid;
+    position: relative;
+  }
+  .tst__item {
+    grid-area: 1 / 1;
+    display: grid;
+    gap: 2rem;
+    align-content: start;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, 1.25rem, 0);
+    transition:
+      opacity 0.9s var(--ease-out),
+      transform 1.1s var(--ease-out),
+      visibility 0s linear 0.9s;
+  }
+  .tst__item.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition:
+      opacity 0.9s var(--ease-out) 0.15s,
+      transform 1.1s var(--ease-out) 0.15s,
+      visibility 0s;
+  }
+  .tst__quote {
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-size: clamp(1.8rem, 3.4vw, 3.5rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .tst__who {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line-ink);
+  }
+  .tst__name {
+    font-weight: 500;
+  }
+  .tst__meta {
+    color: var(--ink-2);
+    font-size: 0.92rem;
+  }
+  .tst__ctrl {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .tst__btn {
+    display: grid;
+    place-items: center;
+    inline-size: 3.4rem;
+    block-size: 3.4rem;
+    border-radius: 50%;
+    border: 1px solid var(--line-ink);
+    transition:
+      background-color 0.5s var(--ease-out),
+      color 0.5s var(--ease-out),
+      border-color 0.5s var(--ease-out);
+  }
+  .tst__btn :global(.ico) {
+    inline-size: 1.2rem;
+    block-size: 1.2rem;
+  }
+  @media (hover: hover) {
+    .tst__btn:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--cream);
+    }
+  }
+  .tst__count {
+    display: flex;
+    gap: 0.5rem;
+    font-family: var(--f-body);
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    min-inline-size: 5.5rem;
+    justify-content: center;
+  }
+  .tst__slash {
+    color: var(--gold);
+  }
+  @media (max-width: 980px) {
+    .tst__grid {
+      grid-template-columns: 1fr;
+    }
+    .tst__head {
+      position: static;
+    }
+  }
+</style>

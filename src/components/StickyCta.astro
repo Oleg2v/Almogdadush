@@ -1,0 +1,79 @@
+---
+import Icon from './Icon.astro';
+import { wa, waMessages } from '../data/content';
+---
+
+<div class="scta" data-sticky-cta>
+  <a class="btn btn--gold scta__btn" href={wa(waMessages.general)} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+    <Icon name="whatsapp" />
+    <span>לקביעת תור בוואטסאפ</span>
+  </a>
+</div>
+
+<div class="cursor" aria-hidden="true" data-cursor-el>
+  <span class="cursor__label" data-cursor-label></span>
+</div>
+
+<style>
+  .scta {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 70;
+    display: none;
+    padding: 0.75rem var(--pad) calc(0.75rem + env(safe-area-inset-bottom));
+    pointer-events: none;
+    transform: translateY(130%);
+    transition: transform 0.8s var(--ease-out);
+  }
+  .scta.is-visible {
+    transform: none;
+  }
+  .scta__btn {
+    inline-size: 100%;
+    min-height: 3.5rem;
+    pointer-events: auto;
+    box-shadow:
+      0 0.75rem 2.5rem rgba(18, 12, 9, 0.35),
+      0 0 0 1px rgba(18, 12, 9, 0.08);
+  }
+  @media (max-width: 980px) {
+    .scta {
+      display: block;
+    }
+  }
+
+  .cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 95;
+    pointer-events: none;
+    display: none;
+  }
+  :global(html.has-cursor) .cursor {
+    display: block;
+  }
+  .cursor__label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    min-inline-size: 5.5rem;
+    block-size: 5.5rem;
+    padding-inline: 1rem;
+    border-radius: 999px;
+    background: var(--gold-2);
+    color: var(--espresso);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.55s var(--ease-out);
+  }
+  .cursor.is-on .cursor__label {
+    transform: translate(-50%, -50%) scale(1);
+  }
+</style>

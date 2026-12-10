@@ -1,0 +1,269 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+import { photo } from '../data/media';
+import { academy, wa, waMessages } from '../data/content';
+
+const lines = (s: string) => s.split('\n');
+---
+
+<section class="acad" id="academy" data-theme="light" data-tone-zone="dark" aria-labelledby="acad-title">
+  <div class="acad__panel" data-theme="cocoa" data-tone-zone="light" data-acad-panel>
+    <div class="acad__glow" aria-hidden="true"></div>
+    <div class="wrap acad__inner">
+      <div class="acad__top">
+        <p class="label gold" data-reveal="up">{academy.label}</p>
+        <p class="acad__latin latin" aria-hidden="true" data-acad-latin>{academy.latin}</p>
+      </div>
+
+      <div class="acad__grid">
+        <div class="acad__copy">
+          <h2 class="h2 acad__title" id="acad-title" data-split>
+            {lines(academy.title).map((l, i) => (i ? [<br />, l] : l))}
+          </h2>
+          <p class="acad__lead muted" data-reveal="up">{academy.lead}</p>
+        </div>
+
+        <div class="acad__collage">
+          <figure class="acad__img acad__img--a media" data-reveal="mask">
+            <Photo
+              src={photo('academy-studio')}
+              alt="סטודיו לימוד עם בובות אימון ותלמידה שעובדת עם מחליק"
+              sizes="(min-width: 981px) 40vw, 88vw"
+              widths={[480, 720, 960, 1280, 1456]}
+              class="acad__pic"
+              imgClass="acad__parallax"
+            />
+          </figure>
+          <figure class="acad__img acad__img--b media" data-reveal="mask" data-speed="-0.12">
+            <Photo
+              src={photo('academy-hands')}
+              alt="ידיים של מדריכה מכוונות תלמידה בעבודה על בובת אימון"
+              sizes="(min-width: 981px) 17vw, 42vw"
+              widths={[320, 480, 640]}
+              class="acad__pic"
+            />
+          </figure>
+        </div>
+      </div>
+
+      <ol class="acad__tracks">
+        {
+          academy.tracks.map((t) => (
+            <li class="track" data-reveal="up">
+              <span class="track__roman latin" aria-hidden="true">
+                {t.roman}
+              </span>
+              <div class="track__body">
+                <p class="track__latin latin">{t.latin}</p>
+                <h3 class="track__title">{t.title}</h3>
+                <p class="track__text muted">{t.text}</p>
+                <a class="btn btn--line track__cta" href={wa(waMessages.course(t.message))} target="_blank" rel="noopener">
+                  <Icon name="whatsapp" />
+                  <span>{academy.cta}</span>
+                </a>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+
+      <p class="acad__note" data-reveal="up">
+        <span class="acad__note-line" aria-hidden="true"></span>
+        {academy.note}
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .acad {
+    position: relative;
+    z-index: 1;
+    padding-top: clamp(1rem, 3vw, 3rem);
+  }
+  .acad__panel {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(6rem, 11vw, 11rem) clamp(5rem, 9vw, 9rem);
+  }
+  html.js .acad__panel {
+    clip-path: inset(0 var(--acad-x, 0px) 0 var(--acad-x, 0px) round var(--acad-r, 0px));
+  }
+  .acad__glow {
+    position: absolute;
+    inset: -20% -10% auto;
+    block-size: 70%;
+    background: radial-gradient(50% 50% at 50% 50%, rgba(214, 185, 139, 0.16), rgba(214, 185, 139, 0));
+    pointer-events: none;
+  }
+  .acad__inner {
+    position: relative;
+    display: grid;
+    gap: clamp(3rem, 6vw, 6rem);
+  }
+  .acad__top {
+    display: grid;
+    gap: 1rem;
+  }
+  .acad__latin {
+    font-size: clamp(4.2rem, 14.5vw, 17rem);
+    line-height: 0.86;
+    letter-spacing: -0.03em;
+    color: var(--gold-2);
+    white-space: nowrap;
+    text-align: right;
+    will-change: transform;
+  }
+
+  .acad__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2.5rem, 6vw, 7rem);
+    align-items: center;
+  }
+  .acad__copy {
+    display: grid;
+    gap: 1.8rem;
+    align-content: center;
+  }
+  .acad__title {
+    font-size: clamp(2.6rem, 5.2vw, 6rem);
+  }
+  .acad__lead {
+    max-inline-size: 32ch;
+    font-size: 1.12rem;
+  }
+  .acad__collage {
+    position: relative;
+    padding-bottom: 12%;
+  }
+  .acad__img {
+    border-radius: clamp(1rem, 1.6vw, 1.6rem);
+  }
+  .acad__img--a {
+    aspect-ratio: 4 / 3;
+    inline-size: 86%;
+  }
+  .acad__img--a :global(img) {
+    position: absolute;
+    inset: -8% 0;
+    block-size: 116%;
+    object-fit: cover;
+  }
+  .acad__img--b {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    inline-size: 38%;
+    aspect-ratio: 3 / 4;
+    box-shadow: 0 2rem 4rem rgba(0, 0, 0, 0.45);
+    outline: 1px solid rgba(214, 185, 139, 0.35);
+    outline-offset: 6px;
+  }
+  .acad__img :global(img) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .acad__tracks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.25rem, 3vw, 3rem);
+  }
+  .track {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(1.25rem, 2.5vw, 2.5rem);
+    padding-top: clamp(1.75rem, 3vw, 2.75rem);
+    border-top: 1px solid var(--line-cream);
+  }
+  .track::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    right: 0;
+    inline-size: 0;
+    block-size: 1px;
+    background: var(--gold-2);
+    transition: inline-size 1.2s var(--ease-out);
+  }
+  @media (hover: hover) {
+    .track:hover::before {
+      inline-size: 100%;
+    }
+  }
+  .track__roman {
+    font-size: clamp(4.5rem, 7vw, 8rem);
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--gold-2);
+    min-inline-size: 1.2ch;
+  }
+  .track__body {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: start;
+  }
+  .track__latin {
+    font-family: var(--f-body);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--gold-2);
+  }
+  .track__title {
+    font-family: var(--f-display);
+    font-weight: 300;
+    font-size: clamp(2rem, 3vw, 3rem);
+    line-height: 1.05;
+  }
+  .track__text {
+    max-inline-size: 36ch;
+  }
+  .track__cta {
+    margin-top: 0.75rem;
+  }
+  .acad__note {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--cream-2);
+    font-size: 1rem;
+  }
+  .acad__note-line {
+    inline-size: 3rem;
+    block-size: 1px;
+    background: var(--gold-2);
+  }
+
+  @media (max-width: 980px) {
+    .acad__grid {
+      grid-template-columns: 1fr;
+    }
+    .acad__tracks {
+      grid-template-columns: 1fr;
+    }
+    .acad__latin {
+      font-size: clamp(3.6rem, 19vw, 8rem);
+      white-space: normal;
+    }
+  }
+  @media (max-width: 560px) {
+    .track {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    .track__roman {
+      font-size: 4.2rem;
+    }
+    .track__cta {
+      inline-size: 100%;
+    }
+  }
+</style>

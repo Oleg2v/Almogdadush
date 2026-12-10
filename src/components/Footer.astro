@@ -1,0 +1,220 @@
+---
+import Icon from './Icon.astro';
+import { site, nav, footer, a11yStatement, wa, waMessages } from '../data/content';
+---
+
+<footer class="ft" data-theme="dark" data-tone-zone="light">
+  <div class="wrap">
+    <div class="ft__top">
+      <a class="ft__brand" href="#top">
+        <span class="ft__name">{site.name}</span>
+        <span class="ft__sub latin">Hair Atelier</span>
+      </a>
+
+      <nav class="ft__nav" aria-label="ניווט בתחתית העמוד">
+        <ul>
+          {
+            nav.map((n) => (
+              <li>
+                <a href={n.href} class="ft__link">
+                  {n.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <ul class="ft__contact">
+        <li>
+          <a class="ft__link" href={wa(waMessages.general)} target="_blank" rel="noopener"
+            ><Icon name="whatsapp" /><span>וואטסאפ</span></a
+          >
+        </li>
+        <li>
+          <a class="ft__link" href={site.phoneHref}><Icon name="phone" /><span dir="ltr">{site.phoneDisplay}</span></a>
+        </li>
+        <li>
+          <a class="ft__link" href={site.instagramUrl} target="_blank" rel="noopener"
+            ><Icon name="instagram" /><span class="latin">{site.instagramHandle}</span></a
+          >
+        </li>
+        <li class="ft__city">{site.city}</li>
+      </ul>
+    </div>
+
+    <p class="ft__mega latin" aria-hidden="true">Almog Dadush</p>
+
+    <div class="ft__bottom">
+      <p>{footer.rights}</p>
+      <button type="button" class="ft__a11y" aria-haspopup="dialog" aria-controls="a11y" data-a11y-open>{footer.a11y}</button>
+      <p class="ft__concept">{footer.concept}</p>
+      <a href="#top" class="ft__up">
+        <span>לראש העמוד</span>
+        <Icon name="arrow-up" />
+      </a>
+    </div>
+  </div>
+
+  <dialog class="a11y" id="a11y" aria-labelledby="a11y-title" data-a11y>
+    <div class="a11y__box" data-lenis-prevent>
+      <h2 class="a11y__title" id="a11y-title">{a11yStatement.title}</h2>
+      {a11yStatement.paragraphs.map((p) => <p>{p}</p>)}
+      <button type="button" class="btn btn--cream a11y__close" data-a11y-close>
+        <span>סגירה</span>
+      </button>
+    </div>
+  </dialog>
+</footer>
+
+<style>
+  .ft {
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(4.5rem, 8vw, 7rem) calc(2rem + env(safe-area-inset-bottom));
+    overflow: hidden;
+  }
+  .ft__top {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid var(--line-cream);
+  }
+  .ft__brand {
+    display: grid;
+    gap: 0.4rem;
+    justify-items: start;
+  }
+  .ft__name {
+    font-family: var(--f-display);
+    font-size: clamp(2rem, 3vw, 2.8rem);
+    font-weight: 300;
+    line-height: 1;
+  }
+  .ft__sub {
+    font-family: var(--f-body);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--gold-2);
+  }
+  .ft__nav ul,
+  .ft__contact {
+    display: grid;
+    gap: 0.55rem;
+  }
+  .ft__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--cream-2);
+    transition: color 0.4s var(--ease-out);
+  }
+  .ft__link :global(.ico) {
+    inline-size: 1.05rem;
+    block-size: 1.05rem;
+    color: var(--gold-2);
+  }
+  @media (hover: hover) {
+    .ft__link:hover {
+      color: var(--cream);
+    }
+  }
+  .ft__city {
+    color: var(--cream-2);
+    padding-inline-start: 1.7rem;
+  }
+  .ft__mega {
+    margin-block: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem);
+    font-size: clamp(3.4rem, 15.4vw, 19rem);
+    line-height: 0.85;
+    letter-spacing: -0.035em;
+    text-align: center;
+    white-space: nowrap;
+    background: linear-gradient(180deg, rgba(214, 185, 139, 0.85), rgba(214, 185, 139, 0.12));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    user-select: none;
+  }
+  .ft__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line-cream);
+    font-size: 0.85rem;
+    color: var(--cream-2);
+  }
+  .ft__a11y {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    text-decoration-color: rgba(214, 185, 139, 0.6);
+  }
+  .ft__up {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .ft__up :global(.ico) {
+    inline-size: 1rem;
+    block-size: 1rem;
+  }
+
+  .a11y {
+    inline-size: min(40rem, calc(100vw - 2rem));
+    max-block-size: calc(100dvh - 2rem);
+    padding: 0;
+    border: 0;
+    border-radius: 1.5rem;
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .a11y::backdrop {
+    background: rgba(18, 12, 9, 0.7);
+    backdrop-filter: blur(4px);
+  }
+  .a11y__box {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    max-block-size: calc(100dvh - 2rem);
+    overflow-y: auto;
+  }
+  .a11y__title {
+    font-family: var(--f-display);
+    font-weight: 400;
+    font-size: 2rem;
+    line-height: 1.1;
+  }
+  .a11y__box p {
+    color: var(--ink-2);
+  }
+  .a11y__close {
+    --btn-bg: var(--ink);
+    --btn-fg: var(--cream);
+    justify-self: start;
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 980px) {
+    .ft {
+      padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+    }
+    .ft__top {
+      grid-template-columns: 1fr 1fr;
+    }
+    .ft__brand {
+      grid-column: 1 / -1;
+    }
+    .ft__bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
