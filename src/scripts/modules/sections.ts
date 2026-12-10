@@ -145,11 +145,22 @@ export function initBeforeAfter() {
   };
   stage.addEventListener('pointerup', end);
   stage.addEventListener('pointercancel', end);
-  stage.addEventListener('lostpointercapture', () => {
+  stage.addEventListener('lostpointercapture', (e) => {
+    // Touch pointers start out implicitly captured by the touched child; moving the capture to the stage
+    // fires this event on that child and it bubbles here. Only the stage's own capture ending is the end.
+    if (e.target !== stage) return;
     dragging = false;
     down = false;
     stage.classList.remove('is-dragging');
   });
+  // Once a finger drag has started, keep the browser from turning it into a page scroll midway.
+  stage.addEventListener(
+    'touchmove',
+    (e) => {
+      if (dragging && e.cancelable) e.preventDefault();
+    },
+    { passive: false },
+  );
   range.addEventListener('input', () => {
     interact();
     setTarget(Number(range.value), true);
