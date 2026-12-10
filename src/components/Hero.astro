@@ -116,6 +116,16 @@ import { hero, site, wa, waMessages } from '../data/content';
       radial-gradient(90% 60% at 50% 105%, rgba(18, 12, 9, 0.92) 18%, rgba(18, 12, 9, 0) 70%),
       linear-gradient(to bottom, rgba(18, 12, 9, 0.6), rgba(18, 12, 9, 0) 22%, rgba(18, 12, 9, 0) 62%, rgba(18, 12, 9, 0.55));
   }
+  @media (min-width: 981px) {
+    /* side vignette under the two copy columns: the silk keeps its shine around the arch,
+       the lead and the list stay comfortably legible */
+    .hero__shade {
+      background:
+        radial-gradient(90% 60% at 50% 105%, rgba(18, 12, 9, 0.92) 18%, rgba(18, 12, 9, 0) 70%),
+        linear-gradient(to bottom, rgba(18, 12, 9, 0.6), rgba(18, 12, 9, 0) 22%, rgba(18, 12, 9, 0) 62%, rgba(18, 12, 9, 0.55)),
+        linear-gradient(to right, rgba(18, 12, 9, 0.62) 0%, rgba(18, 12, 9, 0.38) 22%, rgba(18, 12, 9, 0) 36%, rgba(18, 12, 9, 0) 64%, rgba(18, 12, 9, 0.38) 78%, rgba(18, 12, 9, 0.62) 100%);
+    }
+  }
 
   .hero__frame {
     position: relative;
