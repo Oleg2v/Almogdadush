@@ -1,5 +1,5 @@
 // Entry point. Everything here is progressive: without JS the page is complete and readable.
-import { ScrollTrigger, reduce, getScroll, safe } from './core';
+import { ScrollTrigger, reduce, getScroll, safe, slicer } from './core';
 import { initAnchors, initHeader, initMenu, initStickyCta, initCursor, initMagnetic, initA11yDialog } from './modules/ui';
 import { initReveals } from './modules/reveals';
 import {
@@ -24,30 +24,44 @@ declare global {
 
 window.__appReady = true;
 
-safe('anchors', initAnchors);
-safe('menu', initMenu);
-safe('a11y', initA11yDialog);
-safe('hero', initHero);
-safe('manifesto', initManifesto);
-safe('before-after', initBeforeAfter);
-safe('services', initServices);
-safe('academy', initAcademy);
-safe('lookbook', initLookbook);
-safe('marquee', initMarquee);
-safe('testimonials', initTestimonials);
-safe('faq', initFaq);
-safe('final', initFinal);
-safe('reveals', initReveals);
-safe('header', initHeader);
-safe('sticky', initStickyCta);
-safe('cursor', initCursor);
-safe('magnetic', initMagnetic);
+// Order matters for ScrollTrigger (the lookbook pin must exist before the triggers below it are measured).
+const steps: Array<[string, () => void | Promise<void>]> = [
+  ['anchors', initAnchors],
+  ['menu', initMenu],
+  ['a11y', initA11yDialog],
+  ['hero', initHero],
+  ['manifesto', initManifesto],
+  ['before-after', initBeforeAfter],
+  ['services', initServices],
+  ['academy', initAcademy],
+  ['lookbook', initLookbook],
+  ['marquee', initMarquee],
+  ['testimonials', initTestimonials],
+  ['faq', initFaq],
+  ['final', initFinal],
+  ['reveals', initReveals],
+  ['header', initHeader],
+  ['sticky', initStickyCta],
+  ['cursor', initCursor],
+  ['magnetic', initMagnetic],
+];
 
-document.fonts?.ready.then(() => ScrollTrigger.refresh());
-window.addEventListener('load', () => {
-  ScrollTrigger.refresh();
-  scrollToHash();
-});
+// Set-up runs in short slices so the first interaction is never stuck behind one long task.
+const booted = (async () => {
+  const tick = slicer(30);
+  for (const [name, fn] of steps) {
+    await safe(name, fn);
+    await tick();
+  }
+})();
+
+document.fonts?.ready.then(() => booted.then(() => ScrollTrigger.refresh()));
+window.addEventListener('load', () =>
+  booted.then(() => {
+    ScrollTrigger.refresh();
+    scrollToHash();
+  }),
+);
 
 // WebGL silk: loaded after the page is interactive, never on data-saver connections.
 const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;

@@ -1,9 +1,6 @@
-/_astro/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/fonts/*
-  Cache-Control: public, max-age=31536000, immutable
-
+# Asset caching is left to Pages defaults (revalidate via ETag). A year-long "immutable" rule here would
+# also apply to the HTML fallback Pages can serve for a not-yet-propagated file during a deploy, and the
+# edge would then keep serving that HTML in place of a script.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

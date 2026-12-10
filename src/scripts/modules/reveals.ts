@@ -1,11 +1,13 @@
 // Scroll reveals: masked line splits for headings, soft rise for copy, curtain reveal for images,
 // and gentle parallax.
-import { gsap, ScrollTrigger, SplitText, reduce, isDesktop } from '../core';
+import { gsap, ScrollTrigger, SplitText, reduce, isDesktop, slicer } from '../core';
 
-export function initReveals() {
+export async function initReveals() {
   if (reduce) return;
+  const tick = slicer(30);
 
-  document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
+  // Line splitting measures layout per heading; slice it so start-up never blocks input for long.
+  for (const el of Array.from(document.querySelectorAll<HTMLElement>('[data-split]'))) {
     SplitText.create(el, {
       type: 'lines',
       mask: 'lines',
@@ -22,7 +24,8 @@ export function initReveals() {
         });
       },
     });
-  });
+    await tick();
+  }
 
   const ups = gsap.utils.toArray<HTMLElement>('[data-reveal="up"]');
   ScrollTrigger.batch(ups, {
@@ -39,11 +42,14 @@ export function initReveals() {
     onEnter: (batch) => gsap.to(batch, { opacity: 1, duration: 1.4, ease: 'power2.out', stagger: 0.08 }),
   });
 
+  await tick();
+
   // Curtain reveal for photos. The desktop lookbook reveals its own frames as they slide in.
   gsap.utils.toArray<HTMLElement>('[data-reveal="mask"]').forEach((el) => {
     if (isDesktop() && el.closest('[data-look]')) return;
     revealMask(el, { scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
   });
+  await tick();
 
   // Parallax for elements with data-speed (fraction of their own height).
   gsap.utils.toArray<HTMLElement>('[data-speed]').forEach((el) => {

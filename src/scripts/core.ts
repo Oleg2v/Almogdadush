@@ -61,12 +61,31 @@ export const isLocked = () => locks > 0;
 
 export const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
-export function safe(name: string, fn: () => void) {
+export async function safe(name: string, fn: () => void | Promise<void>) {
   try {
-    fn();
+    await fn();
   } catch (err) {
     // Never let one effect take the page down; content stays visible.
     console.warn(`[${name}]`, err);
     root.classList.add('no-motion');
   }
+}
+
+/** Hand the main thread back to the browser (input, paint) before continuing. */
+export const yieldToMain = (): Promise<void> =>
+  new Promise((resolve) => {
+    const s = (window as Window & { scheduler?: { yield?: () => Promise<void> } }).scheduler;
+    if (s?.yield) s.yield().then(() => resolve(), () => resolve());
+    else setTimeout(resolve, 0);
+  });
+
+/** Time-sliced setup: the returned function yields once `budget` ms of work have run since the last yield,
+ *  so start-up work is split into short tasks instead of one long one. */
+export function slicer(budget = 30) {
+  let t = performance.now();
+  return async () => {
+    if (performance.now() - t < budget) return;
+    await yieldToMain();
+    t = performance.now();
+  };
 }

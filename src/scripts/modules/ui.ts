@@ -34,18 +34,31 @@ export function initHeader() {
   const hdr = headerEl();
   if (!hdr) return;
 
-  ScrollTrigger.create({
-    start: 0,
-    end: 'max',
-    onUpdate(self) {
-      const y = self.scroll();
-      hdr.classList.toggle('is-scrolled', y > 40);
-      if (hdr.classList.contains('is-open')) return;
+  // Scrolled / hidden state comes from the real scroll position on scroll events. (A ScrollTrigger callback
+  // would also run while ScrollTrigger.refresh() briefly rewinds the page to measure, and drop the state.)
+  let lastY = window.scrollY;
+  let queued = false;
+  const apply = () => {
+    queued = false;
+    const y = window.scrollY;
+    hdr.classList.toggle('is-scrolled', y > 40);
+    if (!hdr.classList.contains('is-open')) {
       if (y < 160) hdr.classList.remove('is-hidden');
-      else if (self.direction === 1) hdr.classList.add('is-hidden');
-      else if (self.direction === -1) hdr.classList.remove('is-hidden');
+      else if (y > lastY + 2) hdr.classList.add('is-hidden');
+      else if (y < lastY - 2) hdr.classList.remove('is-hidden');
+    }
+    lastY = y;
+  };
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(apply);
     },
-  });
+    { passive: true },
+  );
+  apply();
 
   const zones = Array.from(document.querySelectorAll<HTMLElement>('[data-tone-zone]'));
   const mid = () => Math.round(hdr.querySelector<HTMLElement>('.hdr__bar')!.offsetHeight / 2);
